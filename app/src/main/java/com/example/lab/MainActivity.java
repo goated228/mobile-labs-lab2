@@ -1,11 +1,11 @@
-package com.example.myapplication;
+package com.example.lab;
 
 import android.os.Bundle;
-
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentTransaction;
-
-import com.example.lab.FirstFragment;
 import com.example.lab.base.BaseActivity;
+import com.example.lab.FirstFragment;
 
 public class MainActivity extends BaseActivity
         implements FirstFragment.OnButtonClickListener {

@@ -1,17 +1,16 @@
-package com.example.myapplication;
+package com.example.lab;
 
 import android.os.Bundle;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.LayoutInflater;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
-public class Step1Fragment extends Fragment {
+public class Step2Fragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -21,15 +20,15 @@ public class Step1Fragment extends Fragment {
         layout.setPadding(50, 50, 50, 50);
 
         TextView title = new TextView(getContext());
-        title.setText("ШАГ 1: Выберите товар");
+        title.setText("ШАГ 2: Введите адрес");
         title.setTextSize(24);
 
         Button nextButton = new Button(getContext());
         nextButton.setText("Далее →");
         nextButton.setOnClickListener(v -> {
             FragmentTransaction transaction = getParentFragmentManager().beginTransaction();
-            transaction.replace(R.id.fragment_container, new Step2Fragment());
-            transaction.addToBackStack("step1");
+            transaction.replace(R.id.fragment_container, new Step3Fragment());
+            transaction.addToBackStack("step2");
             transaction.commit();
         });
 

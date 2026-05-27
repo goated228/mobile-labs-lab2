@@ -1,17 +1,16 @@
-package com.example.myapplication;
+package com.example.lab;
 
 import android.os.Bundle;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.LayoutInflater;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
-
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentTransaction;
 
-public class Step3Fragment extends Fragment {
+public class Step1Fragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -21,18 +20,20 @@ public class Step3Fragment extends Fragment {
         layout.setPadding(50, 50, 50, 50);
 
         TextView title = new TextView(getContext());
-        title.setText("ШАГ 3: Подтверждение");
+        title.setText("ШАГ 1: Выберите товар");
         title.setTextSize(24);
 
-        Button finishButton = new Button(getContext());
-        finishButton.setText("Подтвердить заказ");
-        finishButton.setOnClickListener(v -> {
-            Toast.makeText(getContext(), "Заказ оформлен!", Toast.LENGTH_LONG).show();
-            getParentFragmentManager().popBackStack(null, androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE);
+        Button nextButton = new Button(getContext());
+        nextButton.setText("Далее →");
+        nextButton.setOnClickListener(v -> {
+            FragmentTransaction transaction = getParentFragmentManager().beginTransaction();
+            transaction.replace(R.id.fragment_container, new Step2Fragment());
+            transaction.addToBackStack("step1");
+            transaction.commit();
         });
 
         layout.addView(title);
-        layout.addView(finishButton);
+        layout.addView(nextButton);
 
         return layout;
     }

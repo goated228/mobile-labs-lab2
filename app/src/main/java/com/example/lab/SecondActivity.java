@@ -1,9 +1,8 @@
-package com.example.myapplication;
+package com.example.lab;
 
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
-
 import com.example.lab.base.BaseActivity;
 
 public class SecondActivity extends BaseActivity {
